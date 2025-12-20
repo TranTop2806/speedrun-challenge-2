@@ -23,6 +23,80 @@ This project is a solution for Challenge 2 of SpeedRunEthereum. It demonstrates 
 
 ## 🏃‍♂️ How to Run Locally
 
-1. **Install Dependencies**
-   ```bash
-   yarn install
+Prerequisites: Node.js (>= v18.17), Yarn, Git.
+
+### 1. Clone the repository & Install dependencies
+```bash
+git clone [https://github.com/TranTop2806/speedrun-challenge-2.git](https://github.com/TranTop2806/speedrun-challenge-2.git)
+cd speedrun-challenge-2
+yarn install
+```
+### 2. Start the Local Blockchain
+Open a new terminal window and run:
+
+```bash
+yarn chain
+```
+> Keep this terminal running. It simulates a local Ethereum network.
+
+### 3. Deploy Smart Contracts
+Open a second terminal window and run:
+
+```bash
+yarn deploy
+```
+This command compiles the contracts and deploys them to the local network created in Step 2. It also funds the Vendor with tokens.
+
+### 4. Start the Frontend
+Open a third terminal window and run:
+```bash
+yarn start
+```
+Access the app at: http://localhost:3000
+
+### How to Test (User Guide)
+Once the app is running on localhost:
+
+#### Get Funds:
+
+Click the Faucet button in the top-right corner to grab some local test ETH.
+
+Or click the wallet icon and select "Faucet" if using a Burner Wallet.
+
+#### Buy Tokens:
+
+Go to the "Token Vendor" tab.
+
+Enter an amount of tokens to buy (e.g., 100).
+
+Click Buy Tokens.
+
+Observe: Your token balance increases, and ETH balance decreases.
+
+#### Sell Tokens (The Approve Pattern):
+
+Enter an amount of tokens to sell (e.g., 50).
+
+Step 1: Click Approve (Allows the Vendor contract to access your tokens). Wait for the transaction to confirm.
+
+Step 2: Click Sell Tokens.
+
+Observe: Your token balance decreases, and you receive ETH back.
+
+Withdraw (Owner Only):
+
+Go to the Debug Contracts tab.
+
+Select the Vendor contract.
+
+Find the withdraw function and click Send.
+
+Note: This only works if the caller is the owner of the contract.
+
+⚠️ Troubleshooting
+"Nonce too high" or Transaction stuck: If you restart yarn chain, you must reset your Metamask account (Settings > Advanced > Clear activity tab data) or simply run:
+
+```bash
+yarn deploy --reset
+```
+Approve/Sell fails: Make sure you have enough ETH for gas fees and that you clicked "Approve" before clicking "Sell".
